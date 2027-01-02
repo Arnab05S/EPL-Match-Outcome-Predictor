@@ -72,6 +72,8 @@ def test_prediction_guards():
 
 def test_app():
     from streamlit.testing.v1 import AppTest
-    app=AppTest.from_file('app.py',default_timeout=30).run(); assert not app.exception and not app.error
+    app_file = Path(__file__).resolve().parents[1] / "src" / "app.py"
+    app = AppTest.from_file(str(app_file), default_timeout=30).run()
+    assert not app.exception and not app.error
     assert len(app.get('progress'))==3
     app.selectbox[1].select(app.selectbox[0].value).run(); assert app.error and not app.exception
