@@ -10,7 +10,7 @@ from predict import UK, forecast
 def test_source_only_demo(tmp_path, monkeypatch):
     from streamlit.testing.v1 import AppTest
 
-    app_file = Path(__file__).with_name('app.py').resolve()
+    app_file = Path(__file__).resolve().parents[1] / "src" / "app.py"
     monkeypatch.chdir(tmp_path)
     artifact = make_demo()
     before = artifact.read_bytes()
