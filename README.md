@@ -14,7 +14,7 @@ A Streamlit dashboard and a reproducible machine-learning study built around one
 
 ![EPL Match Outcome Predictor showing Arsenal vs Liverpool predictions](docs/images/dashboard.png)
 
-**Python 3.12 · Windows PowerShell.** Run in the project folder. The demo trains on generated scores for 20 EPL clubs. It won't overwrite an existing model.
+**Python 3.12 · Windows PowerShell.** Run in the project folder. The deployed application supports all 20 Premier League clubs. The local demo uses four fictional clubs so users can explore the application without downloading datasets or trained models. It won't overwrite an existing model.
 
 ```powershell
 py -3.12 -m venv .venv
