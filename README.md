@@ -7,14 +7,14 @@ A Streamlit dashboard and a reproducible machine-learning study built around one
 
 | Interface | Training & evaluation | Public checkout |
 |:---|:---|:---|
-| Streamlit + command line | Rolling-season validation · fixed-model backtest | Fictional demo · no account, data download, or API key |
+| Streamlit + command line | Rolling-season validation · fixed-model backtest | Demo · no account, data download, or API key |
 
 ## 🚀 Try the demo
 ## [![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://epl-match-outcome-predictor-y5j7kkvpn63xmdz3r4r5pg.streamlit.app/)
 
-![Streamlit dashboard showing fictional clubs and home, draw, and away probabilities](docs/images/dashboard.png)
+![EPL Match Outcome Predictor showing Arsenal vs Liverpool predictions](docs/images/dashboard.png)
 
-**Python 3.12 · Windows PowerShell.** Run in the project folder. The demo trains on generated scores for four fictional clubs, not EPL fixtures. It won't overwrite an existing model.
+**Python 3.12 · Windows PowerShell.** Run in the project folder. The demo trains on generated scores for 20 EPL clubs. It won't overwrite an existing model.
 
 ```powershell
 py -3.12 -m venv .venv
