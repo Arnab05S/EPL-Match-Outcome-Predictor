@@ -3,7 +3,7 @@
 **Pre-match probabilities for a home win, draw, or away win.**  
 A Streamlit dashboard and a reproducible machine-learning study built around one rule: **the model cannot see the match it is predicting.**
 
-[Try the demo](#-try-the-demo) · [See the results](#-benchmark-results) · [Train on local data](#-reproduce-the-study) · [Read the methodology](docs/benchmark.md)
+[Try the demo](#-try-the-demo) · [Deployment instructions](docs/publishing.md#deploy-on-streamlit-community-cloud) · [See the results](#-benchmark-results) · [Train on local data](#-reproduce-the-study) · [Read the methodology](docs/benchmark.md)
 
 | Interface | Training & evaluation | Public checkout |
 |:---|:---|:---|
@@ -11,14 +11,15 @@ A Streamlit dashboard and a reproducible machine-learning study built around one
 
 ## 🚀 Try the demo
 
+![Streamlit dashboard showing fictional clubs and home, draw, and away probabilities](docs/images/dashboard.png)
+
 **Python 3.12 · Windows PowerShell.** Run in the project folder. The demo trains on generated scores for four fictional clubs, not EPL fixtures. It won't overwrite an existing model.
 
 ```powershell
 py -3.12 -m venv .venv
 $py = '.\.venv\Scripts\python.exe'
 & $py -m pip install -r requirements-lock.txt
-& $py demo.py
-& $py -m streamlit run app.py --server.address localhost
+& $py -m streamlit run streamlit_app.py --server.address localhost
 ```
 
 Choose two clubs and a future UK date. The dashboard shows three probability bars, recent form, and a short attack-versus-defence comparison. Stop the server with Ctrl+C.
@@ -28,7 +29,7 @@ Choose two clubs and a future UK date. The dashboard shows three probability bar
 
 ```powershell
 $date = (Get-Date).AddDays(7).ToString('yyyy-MM-dd')
-& $py predict.py Brookfield 'Harbour Town' $date
+& $py src/predict.py Brookfield 'Harbour Town' $date
 ```
 
 </details>
@@ -61,15 +62,34 @@ Reported from a private data snapshot. Models were fit through 2024/25 and kept 
 
 **380 matches** in 2025/26 and **170 matches** in the 2026/27 snapshot, through 27 December 2026. The draw-aware rule caught **19 of 154 draws**, versus none for the original model, but had worse accuracy in the later period. These were already-examined benchmarks for the challenger, not independent confirmation. Injury and XI inputs did not show consistent gains. This is a research project, not a live feed or betting system.
 
+### What the models got right and wrong
+
+![Confusion matrices for the original and draw-aware models](docs/images/confusion-matrix.png)
+
+The draw-aware rule recovered 15 of 104 draws in 2025/26, but also called some decisive matches as draws. Rows are actual outcomes; columns are picks.
+
+<details>
+<summary><strong>View feature importance, calibration and model comparison</strong></summary>
+
+![Permutation feature importance for the original logistic model](docs/images/feature-importance.png)
+
+Permutation importance measures how much log loss rose after shuffling an input on 2025/26. Correlated inputs can share credit; this is not a causal claim.
+
+![Reliability curves for home, draw and away probabilities across both benchmarks](docs/images/calibration-curves.png)
+
+![Accuracy and log-loss comparison across both benchmark seasons](docs/images/model-comparison.png)
+
+</details>
+
 ## 🔬 Reproduce the study
 
 The repository does **not** ship match data, downloaded provider files, training exports, or model artifacts. Use a separate local checkout for real data you have permission to use. The base study expects `raw/history.zip` (containing `epl_final.csv`), `raw/season-2526.csv`, and `raw/season-2627.csv`. See the [input formats and source notes](docs/benchmark.md#data-and-provenance) for optional feeds and the coverage limits behind the published numbers.
 
 ```powershell
-& $py train.py develop       # chronological folds and model selection
-& $py train.py evaluate      # frozen evaluation, then future-fit model
-& $py draw_study.py          # optional; compare draw-aware candidates
-& $py timed.py               # optional; requires timestamped extras
+& $py src/train.py develop       # chronological folds and model selection
+& $py src/train.py evaluate      # frozen evaluation, then future-fit model
+& $py src/draw_study.py          # optional; compare draw-aware candidates
+& $py src/timed.py               # optional; requires timestamped extras
 & $py -m pytest -q           # full suite with the original benchmark snapshot
 ```
 
@@ -78,20 +98,19 @@ The full result tables are generated locally under `reports/`. Only load locally
 ### Tests without private data
 
 ```powershell
-& $py -m pytest -q test_demo.py test_draw_study.py test_project.py::test_temporal_invariance test_project.py::test_reversal test_project.py::test_news test_project.py::test_lineup test_project.py::test_mapping
+& $py -m pytest -q tests/test_demo.py tests/test_draw_study.py tests/test_docs.py tests/test_project.py::test_temporal_invariance tests/test_project.py::test_reversal tests/test_project.py::test_news tests/test_project.py::test_lineup tests/test_project.py::test_mapping
 ```
 
-Artifact-dependent tests in `test_draw_study.py` skip in a fresh checkout. The synthetic smoke test exercises both the predictor and the Streamlit app.
+The public GitHub Actions workflow runs these checks on pushes and pull requests. Artifact-dependent challenger tests skip in a fresh checkout. The smoke tests cover the predictor, the dashboard, the Cloud cold start and the README’s local links.
 
 ## 🗺️ Project map
 
 | File | What it does |
 |:---|:---|
-| `app.py` · `predict.py` | Dashboard and command-line forecast |
-| `data.py` · `features.py` | Audit, join, and replay fixture history |
-| `train.py` · `draw_study.py` | Fit, benchmark, and compare draw strategies |
-| `timed.py` · `squads.py` · `snapshots.py` | Experimental availability and lineup scenarios |
-| `demo.py` · `test_*.py` | Synthetic demo and correctness checks |
+| `streamlit_app.py` · `src/app.py` | Community Cloud entry point and dashboard |
+| `src/` | CLI, fixture history, models, timed scenarios and figure generator |
+| `tests/` | Forecast, workflow, and documentation checks |
+| `.github/workflows/public-tests.yml` | Public continuous integration |
 | [Benchmark notes](docs/benchmark.md) | Reproducibility, provenance, metrics, and caveats |
 
 <i>Independent portfolio project. Not affiliated with the Premier League or any data provider.</i>

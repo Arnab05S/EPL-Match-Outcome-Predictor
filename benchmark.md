@@ -4,20 +4,20 @@ Estimate a home win (H), draw (D) or away win (A) before kickoff. This is a lear
 
 ## Start on Windows
 
-Extract the private ZIP first. Open PowerShell in the folder containing this README. Use 64-bit Python 3.12. A fresh installation needs internet for packages, or a local wheelhouse. After installation the base workflow needs neither internet nor keys. Do not load joblib files from untrusted sources.
+Open PowerShell at the repository root. Use 64-bit Python 3.12. A fresh installation needs internet for packages, or a local wheelhouse. After installation the base workflow needs neither internet nor keys. Do not load joblib files from untrusted sources.
 
 ```powershell
 py -3.12 -m venv .venv
 $py = '.\.venv\Scripts\python.exe'
 & $py -m pip install -r requirements-lock.txt
-& $py -m streamlit run app.py --server.address localhost
+& $py -m streamlit run streamlit_app.py --server.address localhost
 ```
 
 Stop the server with Ctrl+C. The private bundle already includes trained models. For a source-only checkout, supply the raw files below and train before opening the app. `requirements.txt` provides looser version ranges for a fresh training environment; use the lock for the saved fit. If the example date has passed, choose a future UK date. These are hypothetical matchups, not verified fixtures.
 
 ```powershell
-& $py predict.py Arsenal Liverpool 2027-01-09
-& $py predict.py Arsenal Liverpool 2027-01-02 --mode day --gw 19 --kickoff 2027-01-02T15:00:00Z --cutoff 2027-01-01T15:00:00Z
+& $py src/predict.py Arsenal Liverpool 2027-01-09
+& $py src/predict.py Arsenal Liverpool 2027-01-02 --mode day --gw 19 --kickoff 2027-01-02T15:00:00Z --cutoff 2027-01-01T15:00:00Z
 & $py -m pytest -q
 ```
 
@@ -26,14 +26,14 @@ Stop the server with Ctrl+C. The private bundle already includes trained models.
 Run from the project root. Save existing reports elsewhere before starting a new study: outputs are replaced. No activation or administrator access needed.
 
 ```powershell
-& $py data.py                 # optional audit alone
-& $py train.py develop        # history, fold scores and frozen.json
-& $py train.py evaluate       # score once, then fit future.joblib
-& $py timed.py                # optional separate scenario study after training
+& $py src/data.py                 # optional audit alone
+& $py src/train.py develop        # history, fold scores and frozen.json
+& $py src/train.py evaluate       # score once, then fit future.joblib
+& $py src/timed.py                # optional separate scenario study after training
 & $py -m pytest -q
 ```
 
-Alternatively `& $py train.py` runs both main stages. Do not rerun evaluate to choose features. For refreshes within 2026/27 replace the season CSV in a working copy with a complete updated export, leave the original backed up, refresh optional sources if needed, and rebuild. Do not mix experimental models from an old build with refreshed base files. The study years are fixed in train.py; revise them deliberately for a new benchmark. Tests assume the supplied historical snapshot.
+Alternatively `& $py src/train.py` runs both main stages. Do not rerun evaluate to choose features. For refreshes within 2026/27 replace the season CSV in a working copy with a complete updated export, leave the original backed up, refresh optional sources if needed, and rebuild. Do not mix experimental models from an old build with refreshed base files. The study years are fixed in train.py; revise them deliberately for a new benchmark. Tests assume the supplied historical snapshot.
 
 ## Data and provenance
 
@@ -47,9 +47,9 @@ Alternatively `& $py train.py` runs both main stages. Do not rerun evaluate to c
 Optional downloads, not called by training or Streamlit:
 
 ```powershell
-& $py get_epl_data.py
+& $py src/get_epl_data.py
 & $py -c "import pathlib,urllib.request; pathlib.Path('epl_sources/fpl_fixtures.json').write_bytes(urllib.request.urlopen('https://fantasy.premierleague.com/api/fixtures/',timeout=25).read())"
-& $py snapshots.py
+& $py src/snapshots.py
 ```
 
 Inspect `manifest_*.csv` and `snapshot_log.csv` even on a nonzero downloader exit. This run: 192 saved files, 38 lineup warnings, 20 empty future player files; 667 of 676 archive cutoff lookups succeeded, nine failed. `snapshots.py` caches the index once; move `index.json` aside before a new archive refresh. For CSV-only import use the paths above, and for timed news include snapshot_utc, code, team_name, status, news_added, current_gw, next_gw. The original downloader's availability export alone lacks round context. Missing providers are optional. Never redistribute the local bundle without permission from the underlying providers.
@@ -79,8 +79,8 @@ For `--mode xi` enter a complete confirmed XI from https://www.premierleague.com
 From the original reproducible fit (run `train.py develop` and `train.py evaluate` first if needed):
 
 ```powershell
-& $py draw_study.py
-& $py predict.py Arsenal Liverpool 2027-01-09 --model-version challenger
+& $py src/draw_study.py
+& $py src/predict.py Arsenal Liverpool 2027-01-09 --model-version challenger
 & $py -m pytest -q
 ```
 
@@ -98,3 +98,13 @@ Challenger argmax alone recognized no draws. The draw-aware rule made 72 draw pi
 ## Private artifact handling
 
 Publish only reviewed source, README, requirements and tests after approval. `.gitignore` excludes raw data, caches, reports, models and environments. This is a private reproduction bundle, not an upload artifact. `reports/` also contains audit.json, roster.json, coverage.csv, recovered.csv, unmatched files, folds.csv, ranking.csv, frozen.json, timing_coverage.csv and calibration.png. `models/history.joblib` caches the feature matrix and history for replay. Keep data and generated files local.
+
+## README figures
+
+The four statistical PNGs are aggregate-only plots produced from the local frozen benchmark; the dashboard PNG is a browser capture of the fictional demo. To rebuild the plots using your private artifacts:
+
+```powershell
+& $py src/make_readme_figures.py --artifacts . --out docs/images
+```
+
+The plot generator does not export fixture-level records or weights. Permutation importance was computed after fitting, on the 2025/26 benchmark; it was not used for model selection.
