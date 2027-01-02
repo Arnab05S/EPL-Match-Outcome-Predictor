@@ -7,6 +7,7 @@ from draw_study import enrich, picks, probabilities, score_probabilities, season
 from features import State
 from predict import DRAW_STUDY_MODEL, forecast, UK
 from train import MODELS
+from pathlib import Path
 
 
 def test_goal_probabilities_and_draw_policy():
@@ -60,7 +61,8 @@ def test_challenger_cli_backend_and_dashboard():
     assert sum(improved['probabilities'].values()) == pytest.approx(1)
     with pytest.raises(ValueError, match='only with match history'):
         forecast('Arsenal', 'Liverpool', date, mode='xi', model_version='challenger')
-    app = AppTest.from_file('app.py', default_timeout=30).run()
+    app_file = Path(__file__).resolve().parents[1] / "src" / "app.py"
+    app = AppTest.from_file(str(app_file), default_timeout=30).run()
     assert any('Model: original' in caption.value for caption in app.caption)
     app.checkbox[0].check().run()
     assert not app.exception and not app.error
