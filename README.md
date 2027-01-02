@@ -10,7 +10,7 @@ A Streamlit dashboard and a reproducible machine-learning study built around one
 | Streamlit + command line | Rolling-season validation · fixed-model backtest | Fictional demo · no account, data download, or API key |
 
 ## 🚀 Try the demo
-#[![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://epl-match-outcome-predictor-y5j7kkvpn63xmdz3r4r5pg.streamlit.app/)
+## [![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://epl-match-outcome-predictor-y5j7kkvpn63xmdz3r4r5pg.streamlit.app/)
 
 ![Streamlit dashboard showing fictional clubs and home, draw, and away probabilities](docs/images/dashboard.png)
 
