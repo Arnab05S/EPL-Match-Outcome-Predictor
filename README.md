@@ -3,6 +3,8 @@
 **Pre-match probabilities for a home win, draw, or away win.**  
 A Streamlit dashboard and a reproducible machine-learning study built around one rule: **the model cannot see the match it is predicting.**
 
+[![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://epl-match-outcome-predictor-y5j7kkvpn63xmdz3r4r5pg.streamlit.app/)
+
 [Try the demo](#-try-the-demo) · [Deployment instructions](docs/publishing.md#deploy-on-streamlit-community-cloud) · [See the results](#-benchmark-results) · [Train on local data](#-reproduce-the-study) · [Read the methodology](docs/benchmark.md)
 
 | Interface | Training & evaluation | Public checkout |
