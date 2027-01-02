@@ -3,8 +3,6 @@
 **Pre-match probabilities for a home win, draw, or away win.**  
 A Streamlit dashboard and a reproducible machine-learning study built around one rule: **the model cannot see the match it is predicting.**
 
-[![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://epl-match-outcome-predictor-y5j7kkvpn63xmdz3r4r5pg.streamlit.app/)
-
 [Try the demo](#-try-the-demo) · [Deployment instructions](docs/publishing.md#deploy-on-streamlit-community-cloud) · [See the results](#-benchmark-results) · [Train on local data](#-reproduce-the-study) · [Read the methodology](docs/benchmark.md)
 
 | Interface | Training & evaluation | Public checkout |
@@ -12,6 +10,7 @@ A Streamlit dashboard and a reproducible machine-learning study built around one
 | Streamlit + command line | Rolling-season validation · fixed-model backtest | Fictional demo · no account, data download, or API key |
 
 ## 🚀 Try the demo
+#[![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://epl-match-outcome-predictor-y5j7kkvpn63xmdz3r4r5pg.streamlit.app/)
 
 ![Streamlit dashboard showing fictional clubs and home, draw, and away probabilities](docs/images/dashboard.png)
 
@@ -116,3 +115,6 @@ The public GitHub Actions workflow runs these checks on pushes and pull requests
 | [Benchmark notes](docs/benchmark.md) | Reproducibility, provenance, metrics, and caveats |
 
 <i>Independent portfolio project. Not affiliated with the Premier League or any data provider.</i>
+
+## Contact
+This website is maintained and created by [Arnab05S](https://github.com/Arnab05S/). Open an issue on GitHub for questions or bug reports or any other assistance.
